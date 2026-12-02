@@ -546,3 +546,10 @@
   .site-lang__name { font-size: var(--text-sm); }
   .site-lang-menu { min-width: 160px; }
 }
+
+/* 翻页：浏览器自带的跨页过渡，正文淡入，顶栏和侧栏两页一样所以看起来不动。
+   系统设了「减少动态效果」的人没有过渡；不认这条规则的浏览器照旧整页切换。 */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 160ms; }
+}
